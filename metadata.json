@@ -1,0 +1,6 @@
+{
+  "name": "KIPPRA Sovereign Economic Data System (KEDIS)",
+  "description": "Kenya Economic Data & Intelligence System featuring the Sovereign Data Explorer Agent and AlphaEconomist Copilot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  # ============================================================================
+  # ACTIVE SOVEREIGN CORE INFRASTRUCTURE
+  # ============================================================================
+  postgres:
+    image: ankane/pgvector:v0.5.1
+    container_name: kedis_postgres_sovereign
+    environment:
+      POSTGRES_DB: kedis_production
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secure_sovereign_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/migrations:/docker-entrypoint-initdb.d
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    container_name: kedis_minio_artifacts
+    environment:
+      MINIO_ROOT_USER: kedis_admin
+      MINIO_ROOT_PASSWORD: secure_artifact_password
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: kedis_redis_broker
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # ============================================================================
+  # [LOCAL_LLM_PIPELINE - UNCOMMENT WHEN LOCAL INFERENCE SERVER IS READY]
+  # On-premises air-gapped vLLM inference and Text Embeddings Inference (TEI)
+  # ============================================================================
+  # vllm:
+  #   image: vllm/vllm-openai:latest
+  #   container_name: kedis_vllm_sovereign
+  #   ports:
+  #     - "8000:8000"
+  #   environment:
+  #     - HUGGING_FACE_HUB_TOKEN=${HUGGING_FACE_HUB_TOKEN}
+  #   volumes:
+  #     - huggingface_cache:/root/.cache/huggingface
+  #   command: --model Qwen/Qwen2.5-32B-Instruct --tensor-parallel-size 1 --max-model-len 8192
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: all
+  #             capabilities: [gpu]
+  #   restart: unless-stopped
+  #
+  # tei:
+  #   image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.2
+  #   container_name: kedis_tei_embeddings
+  #   ports:
+  #     - "8080:8080"
+  #   volumes:
+  #     - tei_cache:/data
+  #   command: --model-id sentence-transformers/all-MiniLM-L6-v2
+  #
+  # openvino:
+  #   image: openvino/model_server:latest
+  #   container_name: kedis_openvino_judge
+  #   ports:
+  #     - "8001:8001"
+  #   volumes:
+  #     - huggingface_cache:/models
+  #   command: --rest_port 8001 --model_name Qwen2.5-3B-Instruct-Q4_K_M --model_path /models/qwen2.5-3b-int4
+
+volumes:
+  postgres_data:
+  minio_data:
+  huggingface_cache:
+  tei_cache:
