@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{title}}</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    body { font-family: 'Helvetica Neue', Arial, sans-serif; color: #0f172a; font-size: 11px; line-height: 1.45; }
+    .banner { background: #14532d; color: #ffffff; padding: 10px 14px; border-radius: 4px; }
+    .banner small { display: block; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+    .banner h1 { font-size: 16px; margin: 4px 0 0; }
+    .grid { margin-top: 12px; }
+    .card { border: 1px solid #cbd5e1; border-radius: 4px; padding: 10px; margin-bottom: 10px; }
+    .card h2 { font-size: 12px; color: #166534; margin: 0 0 6px; text-transform: uppercase; }
+    .footer { margin-top: 10px; font-size: 9.5px; color: #475569; border-top: 1px solid #cbd5e1; padding-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <small>KIPPRA · AlphaEconomist One-Page Executive Policy Brief</small>
+    <h1>{{title}}</h1>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>Executive Synthesis</h2>
+      <p>{{executive_summary}}</p>
+    </div>
+    <div class="card">
+      <h2>Key Quantitative &amp; Policy Findings</h2>
+      {{findings_html}}
+    </div>
+    {{caveat_html}}
+  </div>
+  <div class="footer">
+    <strong>Provenance:</strong> {{citations_inline}} · Generated {{generated_date}}
+  </div>
+</body>
+</html>
